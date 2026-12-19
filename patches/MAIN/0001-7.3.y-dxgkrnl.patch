@@ -1,7 +1,7 @@
-From 43a949c5cff1bbb634683b38723387b5b9b9186a Mon Sep 17 00:00:00 2001
+From a285deff25cd8b60a40628d3c0cda38416515985 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 15 Feb 2022 18:11:52 -0800
-Subject: [PATCH 01/66] drivers: hv: dxgkrnl: Add virtual compute device VMBus
+Subject: [PATCH 01/68] drivers: hv: dxgkrnl: Add virtual compute device VMBus
  channel guids
 
 Add VMBus channel guids, which are used by hyper-v virtual compute
@@ -15,10 +15,10 @@ Signed-off-by: Kelsey Steele <kelseysteele@microsoft.com>
  1 file changed, 16 insertions(+)
 
 diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index a2b484679eb4..ba1a705368ea 100644
+index 9e109d91aa14..a0392c0ab69c 100644
 --- a/include/linux/hyperv.h
 +++ b/include/linux/hyperv.h
-@@ -1436,6 +1436,22 @@ void vmbus_set_skip_unload(bool skip);
+@@ -1448,6 +1448,22 @@ void vmbus_set_skip_unload(bool skip);
  	.guid = GUID_INIT(0xda0a7802, 0xe377, 0x4aac, 0x8e, 0x77, \
  			  0x05, 0x58, 0xeb, 0x10, 0x73, 0xf8)
  
@@ -42,13 +42,13 @@ index a2b484679eb4..ba1a705368ea 100644
   * Synthetic FC GUID
   * {2f9bcc4a-0069-4af3-b76b-6fd0be528cda}
 -- 
-2.56.0
+2.56.1
 
 
-From 919f774ab4d84e3314507b693a728e242c986934 Mon Sep 17 00:00:00 2001
+From e3274e7f0b7c184d842c396b998796301742ee76 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 24 Mar 2021 11:10:28 -0700
-Subject: [PATCH 02/66] drivers: hv: dxgkrnl: Driver initialization and loading
+Subject: [PATCH 02/68] drivers: hv: dxgkrnl: Driver initialization and loading
 
 - Create skeleton and add basic functionality for the Hyper-V
 compute device driver (dxgkrnl).
@@ -105,10 +105,10 @@ Signed-off-by: Mitchell Levy <levymitchell0@gmail.com>
  create mode 100644 include/uapi/misc/d3dkmthk.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 95cd976a068c..ca96bad350a5 100644
+index 782389bd5cd3..8d03cb4e29c5 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12130,6 +12130,13 @@ F:	Documentation/devicetree/bindings/mtd/ti,am654-hbmc.yaml
+@@ -12213,6 +12213,13 @@ F:	Documentation/devicetree/bindings/mtd/ti,am654-hbmc.yaml
  F:	drivers/mtd/hyperbus/
  F:	include/linux/mtd/hyperbus.h
  
@@ -1018,13 +1018,13 @@ index 000000000000..5d973604400c
 +
 +#endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From 2286c2922b540fd58531743dc2a7a830e045d6e1 Mon Sep 17 00:00:00 2001
+From 098a1441778ca2051c038709c107b20ebd00688f Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 15 Feb 2022 18:53:07 -0800
-Subject: [PATCH 03/66] drivers: hv: dxgkrnl: Add VMBus message support,
+Subject: [PATCH 03/68] drivers: hv: dxgkrnl: Add VMBus message support,
  initialize VMBus channels.
 
 Implement support for sending/receiving VMBus messages between
@@ -1681,13 +1681,13 @@ index 5d973604400c..2ea04cc02a1f 100644
   * Matches the Windows LUID definition.
   * LUID is a locally unique identifier (similar to GUID, but not global),
 -- 
-2.56.0
+2.56.1
 
 
-From ea21e56f3a23723b90723029fd14658b55d06f08 Mon Sep 17 00:00:00 2001
+From 959c6cdb3bacf342c30a3f080d20156449539c91 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 15 Feb 2022 19:00:38 -0800
-Subject: [PATCH 04/66] drivers: hv: dxgkrnl: Creation of dxgadapter object
+Subject: [PATCH 04/68] drivers: hv: dxgkrnl: Creation of dxgadapter object
 
 Handle creation and destruction of dxgadapter object, which
 represents a virtual compute device, projected to the VM by
@@ -2844,13 +2844,13 @@ index 4c6047c32a20..d292e9a9bb7f 100644
   * Some of the Windows return codes, which needs to be translated to Linux
   * IOCTL return codes. Positive values are success codes and need to be
 -- 
-2.56.0
+2.56.1
 
 
-From 2224ae8d60cda0f1d7c28c85db0fb3b5955a6005 Mon Sep 17 00:00:00 2001
+From fb2f14e5fb95104db786229e5b806d9e1805f262 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 15 Feb 2022 19:12:48 -0800
-Subject: [PATCH 05/66] drivers: hv: dxgkrnl: Opening of /dev/dxg device and
+Subject: [PATCH 05/68] drivers: hv: dxgkrnl: Opening of /dev/dxg device and
  dxgprocess creation
 
 - Implement opening of the device (/dev/dxg) file object and creation of
@@ -4695,13 +4695,13 @@ index 2ea04cc02a1f..c675d5827ed5 100644
 +
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From 58671d322c4c0f2c694715924ab73b348c99e160 Mon Sep 17 00:00:00 2001
+From e96906873b690c9a7053333aaadad0bca77af963 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 21 Mar 2022 19:18:50 -0700
-Subject: [PATCH 06/66] drivers: hv: dxgkrnl: Enumerate and open dxgadapter
+Subject: [PATCH 06/68] drivers: hv: dxgkrnl: Enumerate and open dxgadapter
  objects
 
 Implement ioctls to enumerate dxgadapter objects:
@@ -5251,13 +5251,13 @@ index 60e38d104517..b08ea9430093 100644
 +}
 +#endif
 -- 
-2.56.0
+2.56.1
 
 
-From 6889fe82da283925a12ea907e0491fb353331ddc Mon Sep 17 00:00:00 2001
+From a8e5e67109ac3d9bb622bd5dae867d9060c8725e Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 1 Feb 2022 17:23:58 -0800
-Subject: [PATCH 07/66] drivers: hv: dxgkrnl: Creation of dxgdevice objects
+Subject: [PATCH 07/68] drivers: hv: dxgkrnl: Creation of dxgdevice objects
 
 Implement ioctls for creation and destruction of dxgdevice
 objects:
@@ -6080,13 +6080,13 @@ index c675d5827ed5..7414f0f5ce8e 100644
  	_IOWR(0x47, 0x3e, struct d3dkmt_enumadapters3)
  
 -- 
-2.56.0
+2.56.1
 
 
-From 5898e6b9190388eae446615148a5fb6952c6bf85 Mon Sep 17 00:00:00 2001
+From bae5711f00aae15e44233c4fe0e0fd43dff71d7c Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 1 Feb 2022 17:03:47 -0800
-Subject: [PATCH 08/66] drivers: hv: dxgkrnl: Creation of dxgcontext objects
+Subject: [PATCH 08/68] drivers: hv: dxgkrnl: Creation of dxgcontext objects
 
 Implement ioctls for creation/destruction of dxgcontext
 objects:
@@ -6749,13 +6749,13 @@ index 7414f0f5ce8e..4ba0070b061f 100644
  	_IOWR(0x47, 0x09, struct d3dkmt_queryadapterinfo)
  #define LX_DXENUMADAPTERS2		\
 -- 
-2.56.0
+2.56.1
 
 
-From cfba6c83fdef25b44ab27cb5506d64b7c23be239 Mon Sep 17 00:00:00 2001
+From 71eaf8326d650ab4c46342c4559baf9bff1b46a2 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 1 Feb 2022 15:37:52 -0800
-Subject: [PATCH 09/66] drivers: hv: dxgkrnl: Creation of compute device
+Subject: [PATCH 09/68] drivers: hv: dxgkrnl: Creation of compute device
  allocations and resources
 
 Implemented ioctls to create and destroy virtual compute device
@@ -9013,13 +9013,13 @@ index 4ba0070b061f..cf670b9c4dc2 100644
  	_IOWR(0x47, 0x14, struct d3dkmt_enumadapters2)
  #define LX_DXCLOSEADAPTER		\
 -- 
-2.56.0
+2.56.1
 
 
-From 93f4cd1dd25b289630391189f6e21bc69b5e0bbc Mon Sep 17 00:00:00 2001
+From 764cb897ff66dcea55ebe9b3b920a9e103fc1a06 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 1 Feb 2022 14:38:32 -0800
-Subject: [PATCH 10/66] drivers: hv: dxgkrnl: Creation of compute device sync
+Subject: [PATCH 10/68] drivers: hv: dxgkrnl: Creation of compute device sync
  objects
 
 Implement ioctls to create and destroy compute devicesync objects:
@@ -10031,13 +10031,13 @@ index cf670b9c4dc2..4e1069f41d76 100644
  	_IOWR(0x47, 0x3e, struct d3dkmt_enumadapters3)
  
 -- 
-2.56.0
+2.56.1
 
 
-From e319e199b76d63d5c68582ba0e5f74fa466903a4 Mon Sep 17 00:00:00 2001
+From ab13fa1fee976775fa81c7b9b70391de8bf3bd09 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 1 Feb 2022 13:59:23 -0800
-Subject: [PATCH 11/66] drivers: hv: dxgkrnl: Operations using sync objects
+Subject: [PATCH 11/68] drivers: hv: dxgkrnl: Operations using sync objects
 
 Implement ioctls to submit operations with compute device
 sync objects:
@@ -11721,13 +11721,13 @@ index 4e1069f41d76..39055b0c1069 100644
  	_IOWR(0x47, 0x3e, struct d3dkmt_enumadapters3)
  
 -- 
-2.56.0
+2.56.1
 
 
-From 33c8971012f79e4e290522ca96f9f48c5bdd932b Mon Sep 17 00:00:00 2001
+From de131d102b83194bbf378bafb119945c4a81458d Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 31 Jan 2022 17:52:31 -0800
-Subject: [PATCH 12/66] drivers: hv: dxgkrnl: Sharing of dxgresource objects
+Subject: [PATCH 12/68] drivers: hv: dxgkrnl: Sharing of dxgresource objects
 
 Implement creation of shared resources and ioctls for sharing
 dxgresource objects between processes in the virtual machine.
@@ -13186,13 +13186,13 @@ index 39055b0c1069..f74564cf7ee9 100644
  
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From 0ee90d4277bfdaf2801705abb070a4604276c610 Mon Sep 17 00:00:00 2001
+From 73faf6e92b33711258a1803e6df6de24f062bb58 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 31 Jan 2022 16:41:28 -0800
-Subject: [PATCH 13/66] drivers: hv: dxgkrnl: Sharing of sync objects
+Subject: [PATCH 13/68] drivers: hv: dxgkrnl: Sharing of sync objects
 
 Implement creation of a shared sync objects and the ioctl for sharing
 dxgsyncobject objects between processes in the virtual machine.
@@ -14742,13 +14742,13 @@ index f74564cf7ee9..a78252901c8d 100644
  	_IOWR(0x47, 0x3a, struct d3dkmt_waitforsynchronizationobjectfromcpu)
  #define LX_DXWAITFORSYNCHRONIZATIONOBJECTFROMGPU \
 -- 
-2.56.0
+2.56.1
 
 
-From 6cf578f6d9815a595205d9b8753b88ab9670ce52 Mon Sep 17 00:00:00 2001
+From 3ce5cb4606fba6a3e65fe249eb5d2873ce2bdaff Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Thu, 20 Jan 2022 15:15:18 -0800
-Subject: [PATCH 14/66] drivers: hv: dxgkrnl: Creation of paging queue objects.
+Subject: [PATCH 14/68] drivers: hv: dxgkrnl: Creation of paging queue objects.
 
 Implement ioctls for creation/destruction of the paging queue objects:
   - LX_DXCREATEPAGINGQUEUE,
@@ -15383,13 +15383,13 @@ index a78252901c8d..6ec70852de6e 100644
  	_IOWR(0x47, 0x19, struct d3dkmt_destroydevice)
  #define LX_DXDESTROYSYNCHRONIZATIONOBJECT \
 -- 
-2.56.0
+2.56.1
 
 
-From d8cce8eab15cd19e7362af269a5e5b91d25cd671 Mon Sep 17 00:00:00 2001
+From c94c44143d756d0421bdb4b1ff0866fa7cc097d0 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 19 Jan 2022 18:02:09 -0800
-Subject: [PATCH 15/66] drivers: hv: dxgkrnl: Submit execution commands to the
+Subject: [PATCH 15/68] drivers: hv: dxgkrnl: Submit execution commands to the
  compute device
 
 Implements ioctls for submission of compute device buffers for execution:
@@ -15835,13 +15835,13 @@ index 6ec70852de6e..9238115d165d 100644
  	_IOWR(0x47, 0x35, struct d3dkmt_submitsignalsyncobjectstohwqueue)
  #define LX_DXSUBMITWAITFORSYNCOBJECTSTOHWQUEUE \
 -- 
-2.56.0
+2.56.1
 
 
-From b875d63988204d653718ea2b34fe01ac88c798f6 Mon Sep 17 00:00:00 2001
+From 0d0e11d03c27cad607f1b77bd2a85b238f3d7c12 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Sat, 7 Aug 2021 18:11:34 -0700
-Subject: [PATCH 16/66] drivers: hv: dxgkrnl: Share objects with the host
+Subject: [PATCH 16/68] drivers: hv: dxgkrnl: Share objects with the host
 
 Implement the LX_DXSHAREOBJECTWITHHOST ioctl.
 This ioctl is used to create a Windows NT handle on the host
@@ -16107,13 +16107,13 @@ index 9238115d165d..895861505e6e 100644
  
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From 3b9f85ca366da09b1df63df6f1a86d4d1c029ba9 Mon Sep 17 00:00:00 2001
+From 1c5ec567baff4e1182a13b6900247ef9eeffc6f8 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 19 Jan 2022 16:53:47 -0800
-Subject: [PATCH 17/66] drivers: hv: dxgkrnl: Query the dxgdevice state
+Subject: [PATCH 17/68] drivers: hv: dxgkrnl: Query the dxgdevice state
 
 Implement the ioctl to query the dxgdevice state - LX_DXGETDEVICESTATE.
 The IOCTL is used to query the state of the given dxgdevice object (active,
@@ -16562,13 +16562,13 @@ index 895861505e6e..8a013b07e88a 100644
  	_IOWR(0x47, 0x0f, struct d3dkmt_submitcommand)
  #define LX_DXCREATESYNCHRONIZATIONOBJECT \
 -- 
-2.56.0
+2.56.1
 
 
-From 8440be10bdf461c025e02d6eac4f8db4da552b27 Mon Sep 17 00:00:00 2001
+From 6095413248343a0174aafd37bb82eb3655ce8f62 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 19 Jan 2022 13:58:28 -0800
-Subject: [PATCH 18/66] drivers: hv: dxgkrnl: Map(unmap) CPU address to device
+Subject: [PATCH 18/68] drivers: hv: dxgkrnl: Map(unmap) CPU address to device
  allocation
 
 Implement ioctls to map/unmap CPU virtual addresses to compute device
@@ -17062,13 +17062,13 @@ index 8a013b07e88a..b498f09e694d 100644
  	_IOWR(0x47, 0x3a, struct d3dkmt_waitforsynchronizationobjectfromcpu)
  #define LX_DXWAITFORSYNCHRONIZATIONOBJECTFROMGPU \
 -- 
-2.56.0
+2.56.1
 
 
-From 044ab836c89e3ae168a3c609cb9ab6bf42ae5337 Mon Sep 17 00:00:00 2001
+From d5b179b2e461c274bffa9d9d96c107943a17b892 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 19 Jan 2022 11:14:22 -0800
-Subject: [PATCH 19/66] drivers: hv: dxgkrnl: Manage device allocation
+Subject: [PATCH 19/68] drivers: hv: dxgkrnl: Manage device allocation
  properties
 
 Implement ioctls to manage properties of a compute device allocation:
@@ -17976,13 +17976,13 @@ index b498f09e694d..af381101fd90 100644
  	_IOWR(0x47, 0x3e, struct d3dkmt_enumadapters3)
  #define LX_DXSHAREOBJECTS		\
 -- 
-2.56.0
+2.56.1
 
 
-From 5780a6e14601bfce48c504c82878bfde66e97c46 Mon Sep 17 00:00:00 2001
+From f855862bfa3f99d61fe93ea7f2d8b0acc57b16e6 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 18 Jan 2022 17:25:37 -0800
-Subject: [PATCH 20/66] drivers: hv: dxgkrnl: Flush heap transitions
+Subject: [PATCH 20/68] drivers: hv: dxgkrnl: Flush heap transitions
 
 Implement the ioctl to flush heap transitions
 (LX_DXFLUSHHEAPTRANSITIONS).
@@ -18171,13 +18171,13 @@ index af381101fd90..873feb951129 100644
  	_IOWR(0x47, 0x25, struct d3dkmt_lock2)
  #define LX_DXQUERYALLOCATIONRESIDENCY	\
 -- 
-2.56.0
+2.56.1
 
 
-From a0f5fdb3d117c2979b1dc1df11d4f423092626c2 Mon Sep 17 00:00:00 2001
+From ad47c21a96104ef305abbc6fc5984fcb03aa336c Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 8 Feb 2022 18:34:07 -0800
-Subject: [PATCH 21/66] drivers: hv: dxgkrnl: Query video memory information
+Subject: [PATCH 21/68] drivers: hv: dxgkrnl: Query video memory information
 
 Implement the ioctl to query video memory information from the host
 (LX_DXQUERYVIDEOMEMORYINFO).
@@ -18409,13 +18409,13 @@ index 873feb951129..b7d8b1d91cfc 100644
  	_IOWR(0x47, 0x0e, struct d3dkmt_getdevicestate)
  #define LX_DXSUBMITCOMMAND		\
 -- 
-2.56.0
+2.56.1
 
 
-From a9217139621d9f861659597c730ddc5c09b8be09 Mon Sep 17 00:00:00 2001
+From 05191634b95277ab0195ff87bdc785e72f499548 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 18 Jan 2022 15:50:30 -0800
-Subject: [PATCH 22/66] drivers: hv: dxgkrnl: The escape ioctl
+Subject: [PATCH 22/68] drivers: hv: dxgkrnl: The escape ioctl
 
 Implement the escape ioctl (LX_DXESCAPE).
 
@@ -18715,13 +18715,13 @@ index b7d8b1d91cfc..749edf28bd43 100644
  	_IOWR(0x47, 0x0e, struct d3dkmt_getdevicestate)
  #define LX_DXSUBMITCOMMAND		\
 -- 
-2.56.0
+2.56.1
 
 
-From 8d46b4fef1270f8936a57f02b55cf684f98b72bc Mon Sep 17 00:00:00 2001
+From 8ad382834ae43bcaa9088977cee4d72c5881988e Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 9 Feb 2022 10:57:57 -0800
-Subject: [PATCH 23/66] drivers: hv: dxgkrnl: Ioctl to put device to error
+Subject: [PATCH 23/68] drivers: hv: dxgkrnl: Ioctl to put device to error
  state
 
 Implement the ioctl to put the virtual compute device to the error
@@ -18897,13 +18897,13 @@ index 749edf28bd43..ce5a638a886d 100644
  	_IOWR(0x47, 0x2a, struct d3dkmt_queryallocationresidency)
  #define LX_DXSETALLOCATIONPRIORITY	\
 -- 
-2.56.0
+2.56.1
 
 
-From 0f26e2c86ea8b33e75c1e95e95f1167d6a16797d Mon Sep 17 00:00:00 2001
+From b11499a1f14085e1c165175371642fc214201f39 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 9 Feb 2022 11:01:57 -0800
-Subject: [PATCH 24/66] drivers: hv: dxgkrnl: Ioctls to query statistics and
+Subject: [PATCH 24/68] drivers: hv: dxgkrnl: Ioctls to query statistics and
  clock calibration
 
 Implement ioctls to query statistics from the VGPU device
@@ -19321,13 +19321,13 @@ index ce5a638a886d..ea18242ceb83 100644
  	_IOWR(0x47, 0x44, struct d3dkmt_shareobjectwithhost)
  
 -- 
-2.56.0
+2.56.1
 
 
-From 4d33c39c339069536c2895f5049e25679a6ba1b0 Mon Sep 17 00:00:00 2001
+From 83585309866bacd93f82b0f34480e4c0cb3405e7 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 18 Jan 2022 15:01:55 -0800
-Subject: [PATCH 25/66] drivers: hv: dxgkrnl: Offer and reclaim allocations
+Subject: [PATCH 25/68] drivers: hv: dxgkrnl: Offer and reclaim allocations
 
 Implement ioctls to offer and reclaim compute device allocations:
   - LX_DXOFFERALLOCATIONS,
@@ -19788,13 +19788,13 @@ index ea18242ceb83..46b9f6d303bf 100644
  	_IOWR(0x47, 0x2e, struct d3dkmt_setallocationpriority)
  #define LX_DXSIGNALSYNCHRONIZATIONOBJECTFROMCPU \
 -- 
-2.56.0
+2.56.1
 
 
-From df0fe2156db015ff79bcdca8c3df1aa4f89bf171 Mon Sep 17 00:00:00 2001
+From 8e6be344b451bef55db43243c5a32d324d72a984 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Fri, 14 Jan 2022 17:57:41 -0800
-Subject: [PATCH 26/66] drivers: hv: dxgkrnl: Ioctls to manage scheduling
+Subject: [PATCH 26/68] drivers: hv: dxgkrnl: Ioctls to manage scheduling
  priority
 
 Implement iocts to manage compute device scheduling priority:
@@ -20217,13 +20217,13 @@ index 46b9f6d303bf..a9bafab97c18 100644
  	_IOWR(0x47, 0x31, struct d3dkmt_signalsynchronizationobjectfromcpu)
  #define LX_DXSIGNALSYNCHRONIZATIONOBJECTFROMGPU \
 -- 
-2.56.0
+2.56.1
 
 
-From 558620b18161f93ea892b7c2a4b099a73f251e32 Mon Sep 17 00:00:00 2001
+From 793c71ba62a7a236ff26186eaa1e5e2222458f52 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Fri, 14 Jan 2022 17:33:52 -0800
-Subject: [PATCH 27/66] drivers: hv: dxgkrnl: Manage residency of allocations
+Subject: [PATCH 27/68] drivers: hv: dxgkrnl: Manage residency of allocations
 
 Implement ioctls to manage residency of compute device allocations:
   - LX_DXMAKERESIDENT,
@@ -20665,13 +20665,13 @@ index a9bafab97c18..944f9d1e73d6 100644
  	_IOWR(0x47, 0x1f, struct d3dkmt_flushheaptransitions)
  #define LX_DXGETCONTEXTINPROCESSSCHEDULINGPRIORITY \
 -- 
-2.56.0
+2.56.1
 
 
-From dd5969b4060263e5c8ff4de17dbae0a605c6741b Mon Sep 17 00:00:00 2001
+From 337bbee81eff56c4dabf238641cbd3a59e78fc6f Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Fri, 14 Jan 2022 17:13:04 -0800
-Subject: [PATCH 28/66] drivers: hv: dxgkrnl: Manage compute device virtual
+Subject: [PATCH 28/68] drivers: hv: dxgkrnl: Manage compute device virtual
  addresses
 
 Implement ioctls to manage compute device virtual addresses (VA):
@@ -21370,13 +21370,13 @@ index 944f9d1e73d6..1f60f5120e1d 100644
  	_IOWR(0x47, 0x3a, struct d3dkmt_waitforsynchronizationobjectfromcpu)
  #define LX_DXWAITFORSYNCHRONIZATIONOBJECTFROMGPU \
 -- 
-2.56.0
+2.56.1
 
 
-From 247b9187c58ad25138b251dad006789db2f4467e Mon Sep 17 00:00:00 2001
+From 8ecd1e617aa1906a2a02d21743a21429ec8f64d8 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Fri, 8 Oct 2021 14:17:39 -0700
-Subject: [PATCH 29/66] drivers: hv: dxgkrnl: Add support to map guest pages by
+Subject: [PATCH 29/68] drivers: hv: dxgkrnl: Add support to map guest pages by
  host
 
 Implement support for mapping guest memory pages by the host.
@@ -21685,13 +21685,13 @@ index cb1e0635bebc..4a1309d80ee5 100644
  }
 +
 -- 
-2.56.0
+2.56.1
 
 
-From df7e62e44d38abcc1acd5a83f262cf703f7a266b Mon Sep 17 00:00:00 2001
+From 5ebb478d889ee4579771be5fbe9b0377a211c1a2 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 21 Mar 2022 20:32:44 -0700
-Subject: [PATCH 30/66] drivers: hv: dxgkrnl: Removed struct vmbus_gpadl, which
+Subject: [PATCH 30/68] drivers: hv: dxgkrnl: Removed struct vmbus_gpadl, which
  was defined in the main linux branch
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
@@ -21715,13 +21715,13 @@ index 6f763e326a65..236febbc6fca 100644
  		DXG_TRACE("Teardown gpadl %d", alloc->gpadl);
  		vmbus_teardown_gpadl(dxgglobal_get_vmbus(), alloc->gpadl);
 -- 
-2.56.0
+2.56.1
 
 
-From 55bfb5e9181f5e5e508dedd6e46bef10d7e1167f Mon Sep 17 00:00:00 2001
+From d89529e9a86efe9e7354fd658d080bc2a49705e7 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 22 Mar 2022 10:32:54 -0700
-Subject: [PATCH 31/66] drivers: hv: dxgkrnl: Remove dxgk_init_ioctls
+Subject: [PATCH 31/68] drivers: hv: dxgkrnl: Remove dxgk_init_ioctls
 
 The array of ioctls is initialized statically to remove the unnecessary
 function.
@@ -21816,13 +21816,13 @@ index f6700e974f25..8732a66040a0 100644
  		 LX_DXSUBMITWAITFORSYNCOBJECTSTOHWQUEUE},
  /* 0x37 */	{dxgkio_unlock2, LX_DXUNLOCK2},
 -- 
-2.56.0
+2.56.1
 
 
-From a9ae3cd5575c7255955eba1fdfc5303e24cb985e Mon Sep 17 00:00:00 2001
+From 6dbd65cb9a45e667c2bdbb88c8658bd9129e1a87 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 22 Mar 2022 11:02:49 -0700
-Subject: [PATCH 32/66] drivers: hv: dxgkrnl: Creation of dxgsyncfile objects
+Subject: [PATCH 32/68] drivers: hv: dxgkrnl: Creation of dxgsyncfile objects
 
 Implement the ioctl to create a dxgsyncfile object
 (LX_DXCREATESYNCFILE). This object is a wrapper around a monitored
@@ -22301,13 +22301,13 @@ index 1f60f5120e1d..c7f168425dc7 100644
  
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From a4e53182765d4cb063605388cb0558681ad73b7f Mon Sep 17 00:00:00 2001
+From 6d2c62752575dbe5b471a1ced74761ef0183f4d6 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Thu, 24 Mar 2022 15:03:41 -0700
-Subject: [PATCH 33/66] drivers: hv: dxgkrnl: Use tracing instead of dev_dbg
+Subject: [PATCH 33/68] drivers: hv: dxgkrnl: Use tracing instead of dev_dbg
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
 [kms: forward port to 6.6 from 6.1. No code changes made.]
@@ -22507,13 +22507,13 @@ index 4a1309d80ee5..4bf6fe80d22a 100644
  u16 *wcsncpy(u16 *dest, const u16 *src, size_t n)
  {
 -- 
-2.56.0
+2.56.1
 
 
-From a1969296f904e98383e1cc464558929432575a6e Mon Sep 17 00:00:00 2001
+From 4635fcdd4e0c89719353770d509119f007b38c8f Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 2 May 2022 11:46:48 -0700
-Subject: [PATCH 34/66] drivers: hv: dxgkrnl: Implement D3DKMTWaitSyncFile
+Subject: [PATCH 34/68] drivers: hv: dxgkrnl: Implement D3DKMTWaitSyncFile
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
 [kms: forward port to 6.6 from 6.1. No code changes made.]
@@ -23166,13 +23166,13 @@ index c7f168425dc7..1eaa3f038322 100644
  
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From b6edd07ab246f48f4ab9fa0471d55fa4013490f6 Mon Sep 17 00:00:00 2001
+From 90d024b800b3f2aa4e4c3dd506ac3931d650e7ed Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Fri, 6 May 2022 19:19:09 -0700
-Subject: [PATCH 35/66] drivers: hv: dxgkrnl: Improve tracing and return values
+Subject: [PATCH 35/68] drivers: hv: dxgkrnl: Improve tracing and return values
  from copy from user
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
@@ -25167,13 +25167,13 @@ index 622904d5c3a9..3dc9e76f4f3d 100644
  }
  
 -- 
-2.56.0
+2.56.1
 
 
-From 93e1aa4fd608c6b028e2e600525e814f8014ea8c Mon Sep 17 00:00:00 2001
+From 85337478fe828986ff9adf99fbb74249e426177b Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 13 Jun 2022 14:18:10 -0700
-Subject: [PATCH 36/66] drivers: hv: dxgkrnl: Fix synchronization locks
+Subject: [PATCH 36/68] drivers: hv: dxgkrnl: Fix synchronization locks
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
 [kms: forward port to 6.6 from 6.1. No code changes made.]
@@ -25559,13 +25559,13 @@ index ee2ebfdd1c13..9fcab4ae2c0c 100644
   * device_mutex (dxgglobal mutex)
   */
 -- 
-2.56.0
+2.56.1
 
 
-From 469e7dae9e538d563f1db1ed1d1daac831eec59a Mon Sep 17 00:00:00 2001
+From 09cdca1818b68624af2842dd00eeecc8887d53ca Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 28 Jun 2022 17:26:11 -0700
-Subject: [PATCH 37/66] drivers: hv: dxgkrnl: Close shared file objects in case
+Subject: [PATCH 37/68] drivers: hv: dxgkrnl: Close shared file objects in case
  of a failure
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
@@ -25641,13 +25641,13 @@ index 7c72790f917f..69324510c9e2 100644
  			put_unused_fd(object_fd);
  	}
 -- 
-2.56.0
+2.56.1
 
 
-From 010fed947075b5a1902bee4da7e39bca0a5d9365 Mon Sep 17 00:00:00 2001
+From c81c7a09dfb96d1f33a2bef72bdeda903011bd86 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 29 Jun 2022 10:04:23 -0700
-Subject: [PATCH 38/66] drivers: hv: dxgkrnl: Added missed NULL check for
+Subject: [PATCH 38/68] drivers: hv: dxgkrnl: Added missed NULL check for
  resource object
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
@@ -25694,13 +25694,13 @@ index 69324510c9e2..98350583943e 100644
  		dxgdevice_release_lock_shared(device);
  		kref_put(&device->device_kref, dxgdevice_release);
 -- 
-2.56.0
+2.56.1
 
 
-From a02e8dc0e5dbd4e05b2c0f02a7875e5ffb29b596 Mon Sep 17 00:00:00 2001
+From 183373fb7099702468c4877c319cfb399f92536a Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Thu, 26 Jan 2023 10:49:41 -0800
-Subject: [PATCH 39/66] drivers: hv: dxgkrnl: Fixed dxgkrnl to build for the
+Subject: [PATCH 39/68] drivers: hv: dxgkrnl: Fixed dxgkrnl to build for the
  6.1 kernel
 
 Definition for GPADL was changed from u32 to struct vmbus_gpadl.
@@ -25782,13 +25782,13 @@ index 8c99f141482e..eb3f4c5153a6 100644
  						    msg.size);
  		if (ret < 0)
 -- 
-2.56.0
+2.56.1
 
 
-From 36c035a2883727ccff13e18a6c509c9bd764ef6c Mon Sep 17 00:00:00 2001
+From f93ddd244b4f8b86956493af93d98b52a833ec31 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Thu, 22 Dec 2022 14:54:28 -0800
-Subject: [PATCH 40/66] drivers: hv: dxgkrnl: Added support for compute only
+Subject: [PATCH 40/68] drivers: hv: dxgkrnl: Added support for compute only
  adapters
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
@@ -25888,13 +25888,13 @@ index 98350583943e..f735b18fcc14 100644
  			struct d3dkmt_adapterinfo *inf = &info[adapter_count];
  
 -- 
-2.56.0
+2.56.1
 
 
-From 9995938bbc256abc22bf93b2c6ea67a13fde9fdf Mon Sep 17 00:00:00 2001
+From 1889f0c0d91988f82a7af1f10b3dd2ea5f823641 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 15 Feb 2023 16:56:35 -0800
-Subject: [PATCH 41/66] drivers: hv: dxgkrnl: Added implementation for
+Subject: [PATCH 41/68] drivers: hv: dxgkrnl: Added implementation for
  D3DKMTInvalidateCache
 
 D3DKMTInvalidateCache is called by user mode drivers when the device
@@ -26103,13 +26103,13 @@ index 1eaa3f038322..84fa07a46d3c 100644
  	_IOWR(0x47, 0x25, struct d3dkmt_lock2)
  #define LX_DXMARKDEVICEASERROR		\
 -- 
-2.56.0
+2.56.1
 
 
-From fdfb8af066c71e2e9cb61a2defd5552299c5209f Mon Sep 17 00:00:00 2001
+From ca83db65b5d18d214854bb8b5d234158d81360e9 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 15 Feb 2023 17:13:48 -0800
-Subject: [PATCH 42/66] drivers: hv: dxgkrnl: Handle process ID in
+Subject: [PATCH 42/68] drivers: hv: dxgkrnl: Handle process ID in
  D3DKMTQueryStatistics
 
 When D3DKMTQueryStatistics specifies a non-zero process ID, it needs to be
@@ -26877,13 +26877,13 @@ index 56b838a87f09..466bef6c14b3 100644
  		ret = copy_to_user(adapter_count_out,
  				   &dxgglobal->num_adapters, sizeof(u32));
 -- 
-2.56.0
+2.56.1
 
 
-From 4502f690ca2dafd175d3d375c6a3723416e07db6 Mon Sep 17 00:00:00 2001
+From c1ff7b0577e8e6ce6326802bfbc2dfcc9eb8db08 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 10 Apr 2023 09:27:37 -0700
-Subject: [PATCH 43/66] drivers: hv: dxgkrnl: Implement the D3DKMTEnumProcesses
+Subject: [PATCH 43/68] drivers: hv: dxgkrnl: Implement the D3DKMTEnumProcesses
  API
 
 D3DKMTEnumProcesses is used to enumerate PIDs for all processes,
@@ -27067,13 +27067,13 @@ index 84fa07a46d3c..f9f817060fa9 100644
  
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From 07139ea2e1269439e390a9be18f7dbdb606cf95a Mon Sep 17 00:00:00 2001
+From 3e615afa45c6eb2b47c5f76966633b598c1f835a Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 10 Apr 2023 09:30:11 -0700
-Subject: [PATCH 44/66] drivers: hv: dxgkrnl: Implement D3DDKMTIsFeatureEnabled
+Subject: [PATCH 44/68] drivers: hv: dxgkrnl: Implement D3DDKMTIsFeatureEnabled
  API
 
 D3DKMTIsFeatureEnabled is used to query if a particular feature is
@@ -27360,13 +27360,13 @@ index f9f817060fa9..5b345ddaf66e 100644
  
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
 
 
-From 4b84c9527c9616d682dfcd214ce6450b835942f4 Mon Sep 17 00:00:00 2001
+From a56209d89dec3c9651a889a4b572252b4adbec5b Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Tue, 11 Apr 2023 16:44:36 -0700
-Subject: [PATCH 45/66] drivers: hv: dxgkrnl: Implement known escapes
+Subject: [PATCH 45/68] drivers: hv: dxgkrnl: Implement known escapes
 
 Implement an escape to build test command buffer.
 Implement other known escapes.
@@ -27752,13 +27752,13 @@ index 5b345ddaf66e..db40e8ff40b0 100644
  	_D3DKMT_ESCAPE_DRIVERPRIVATE	= 0,
  	_D3DKMT_ESCAPE_VIDMM		= 1,
 -- 
-2.56.0
+2.56.1
 
 
-From d6d7da5fe8130fe22ff60fc51f5866c087935286 Mon Sep 17 00:00:00 2001
+From c538784208a453d9f92fbc52da8e532b37a0b14e Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 12 Apr 2023 10:35:39 -0700
-Subject: [PATCH 46/66] drivers: hv: dxgkrnl: Fixed coding style issues
+Subject: [PATCH 46/68] drivers: hv: dxgkrnl: Fixed coding style issues
 
 Signed-off-by: Iouri Tarassov <iourit@linux.microsoft.com>
 [kms: forward port to 6.6 from 6.1. No code changes made.]
@@ -27905,13 +27905,13 @@ index f8ca79d098f3..5ac6dd1f09b9 100644
  			DXGKRNL_ASSERT(0);
  		}
 -- 
-2.56.0
+2.56.1
 
 
-From e57367ba1c5286bcec70216b1fef6f8027ad710f Mon Sep 17 00:00:00 2001
+From 12bb056d121300fe356ee683ebde6701b77dbc82 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 17 Apr 2023 10:57:23 -0700
-Subject: [PATCH 47/66] drivers: hv: dxgkrnl: Fixed the implementation of
+Subject: [PATCH 47/68] drivers: hv: dxgkrnl: Fixed the implementation of
  D3DKMTQueryClockCalibration
 
 The result of a VM bus call was not copied to the user output structure.
@@ -27991,13 +27991,13 @@ index 5ac6dd1f09b9..d91af2e176e9 100644
  cleanup:
  
 -- 
-2.56.0
+2.56.1
 
 
-From 9b22dd29a615eac4d6621b4cde653fc768fb1fce Mon Sep 17 00:00:00 2001
+From 8e16cbb5222589ca8d3aba006d0a6fdd15eaf690 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Mon, 15 May 2023 11:15:17 -0700
-Subject: [PATCH 48/66] drivers: hv: dxgkrnl: Retry sending a VM bus packet
+Subject: [PATCH 48/68] drivers: hv: dxgkrnl: Retry sending a VM bus packet
  when there is no place in the ring buffer
 
 When D3DKMT requests are sent too quickly, the VM bus ring buffer could be
@@ -28047,13 +28047,13 @@ index 67f55f4bf41d..467e7707c8c7 100644
  		DXG_ERR("vmbus_sendpacket failed: %x", ret);
  		spin_lock_irq(&channel->packet_list_mutex);
 -- 
-2.56.0
+2.56.1
 
 
-From d408071d283e7ac79f5bc90d9f82d8ce7b6d2c03 Mon Sep 17 00:00:00 2001
+From 32acb5ac1453c44f06f117184a209187043bd89e Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Fri, 26 May 2023 14:03:11 -0700
-Subject: [PATCH 49/66] drivers: hv: dxgkrnl: Add support for locking a shared
+Subject: [PATCH 49/68] drivers: hv: dxgkrnl: Add support for locking a shared
  allocation by not the owner
 
 WDDM has a restriction that an allocation of a shared resource can be
@@ -28183,13 +28183,13 @@ index d91af2e176e9..f8f116a7f87f 100644
  		total_priv_data_size += open_alloc_info.priv_drv_data_size;
  		open_alloc_info.priv_drv_data = cur_priv_data;
 -- 
-2.56.0
+2.56.1
 
 
-From 879f738816305b669e7ef5d73d03cf85b56ced41 Mon Sep 17 00:00:00 2001
+From 1ee2ac5774c23131f124aa222cbf345af728b64a Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 6 Dec 2023 15:45:30 -0800
-Subject: [PATCH 50/66] drivers: hv: dxgkrnl: Fix build breaks when switching
+Subject: [PATCH 50/68] drivers: hv: dxgkrnl: Fix build breaks when switching
  to 6.6 kernel due to hv_driver remove callback change.
 
 The hv_driver remove callback has been updated to return void instead of int.
@@ -28231,13 +28231,13 @@ index 0fafb6167229..5459bd9b82fb 100644
  
  MODULE_DEVICE_TABLE(vmbus, dxg_vmbus_id_table);
 -- 
-2.56.0
+2.56.1
 
 
-From fee2a8d2d4dfeea9846d78b406ce4e0f854c06e9 Mon Sep 17 00:00:00 2001
+From f85642930f29a39f6ed514dfed010bf82ee463bc Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Wed, 6 Dec 2023 15:52:11 -0800
-Subject: [PATCH 51/66] drivers: hv: dxgkrnl: Fix build breaks when switching
+Subject: [PATCH 51/68] drivers: hv: dxgkrnl: Fix build breaks when switching
  to 6.6 kernel due to removed uuid_le_cmp
 
 uuid_le_cmp was removed and needs to be replaced by guid_equal. The
@@ -28294,13 +28294,13 @@ index 5459bd9b82fb..e3ac70df1b6f 100644
  		dxgglobal_destroy_global_channel();
  	} else {
 -- 
-2.56.0
+2.56.1
 
 
-From 326eb95d1718c7e0e10f86733a01e6251ec8d734 Mon Sep 17 00:00:00 2001
+From 3584b3a836489fde128f53c69e59b9880d5d4174 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Thu, 7 Mar 2024 09:34:05 -0800
-Subject: [PATCH 52/66] drivers: hv: dxgkrnl: Implement D3DKMTEnumProcesses to
+Subject: [PATCH 52/68] drivers: hv: dxgkrnl: Implement D3DKMTEnumProcesses to
  match the Windows implementation
 
 The behavior of D3DKMTEnumProcesses on Windows is that when buffer_count is 0 or
@@ -28385,13 +28385,13 @@ index f8f116a7f87f..42f3de31a63c 100644
  
  cleanup:
 -- 
-2.56.0
+2.56.1
 
 
-From a0d5bcaa36ae7cd4f919453f4a52f2a4a9a3445a Mon Sep 17 00:00:00 2001
+From 0cbc0c6b928c7ac3a52b6e6f10db54c2051c61b8 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Thu, 7 Mar 2024 15:09:03 -0800
-Subject: [PATCH 53/66] drivers: hv: dxgkrnl: Use pin_user_pages instead of
+Subject: [PATCH 53/68] drivers: hv: dxgkrnl: Use pin_user_pages instead of
  get_user_pages for DMA accessible memory
 
 Pages, which are obtained by calling get_user_pages(), can be evicted from memory.
@@ -28449,13 +28449,13 @@ index 467e7707c8c7..abb6d2af89ac 100644
  		dxgalloc->pages = NULL;
  		ret = -ENOMEM;
 -- 
-2.56.0
+2.56.1
 
 
-From 3a947a05812f11ce2d3a3920a3528a9849c6ed8d Mon Sep 17 00:00:00 2001
+From c58600f1806c9f3f037f2f6652a5f7b332a69823 Mon Sep 17 00:00:00 2001
 From: Iouri Tarassov <iourit@linux.microsoft.com>
 Date: Thu, 11 Apr 2024 17:10:28 -0700
-Subject: [PATCH 54/66] drivers: hv: dxgkrnl: Do not print error messages when
+Subject: [PATCH 54/68] drivers: hv: dxgkrnl: Do not print error messages when
  virtual GPU is not present
 
 Dxgkrnl prints the error message "Failed to acquire global channel lock"
@@ -28505,13 +28505,13 @@ index 8f5d6db256a3..c2a4a2a2136f 100644
  	} else {
  		return 0;
 -- 
-2.56.0
+2.56.1
 
 
-From d8b3c213580f41c98599d96a9f5359ab7975508d Mon Sep 17 00:00:00 2001
+From 9d5b7c8a0ccd82522a41927a21d369e2f6e535eb Mon Sep 17 00:00:00 2001
 From: Hideyuki Nagase <hideyukn@microsoft.com>
 Date: Fri, 21 Feb 2025 18:16:53 +0000
-Subject: [PATCH 55/66] drivers: hv: dxgkrnl: Fix crash at
+Subject: [PATCH 55/68] drivers: hv: dxgkrnl: Fix crash at
  hmgrtable_free_handle
 
 ---
@@ -28540,13 +28540,13 @@ index 24101d0091ab..059f94307a0e 100644
  		DXG_ERR("Invalid handle to free: %d %x", i, h.v);
  	}
 -- 
-2.56.0
+2.56.1
 
 
-From eb18184e7d583c9172b1839c5528f673c26256a8 Mon Sep 17 00:00:00 2001
+From 84a34a2dd25373f810969012a45ec5a15cfe82a8 Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Tue, 6 Jan 2026 13:42:37 -0800
-Subject: [PATCH 56/66] drivers: hv: dxgkrnl: Use new signature of
+Subject: [PATCH 56/68] drivers: hv: dxgkrnl: Use new signature of
  eventfd_signal
 
 See 3652117f8548 ("eventfd: simplify eventfd_signal()")
@@ -28570,13 +28570,13 @@ index c2a4a2a2136f..cac6198977cb 100644
  			eventfd_ctx_put(event->cpu_event);
  	} else {
 -- 
-2.56.0
+2.56.1
 
 
-From ed3ecb529311bff378924a250fcf67446fa7a31e Mon Sep 17 00:00:00 2001
+From 5027fa57d632512ec454649b06349da6683d4861 Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Wed, 7 Jan 2026 15:58:34 -0800
-Subject: [PATCH 57/66] drivers: hv: dxgkrnl: Include linux/vmalloc.h
+Subject: [PATCH 57/68] drivers: hv: dxgkrnl: Include linux/vmalloc.h
 
 Signed-off-by: Mitchell Levy <levymitchell0@gmail.com>
 ---
@@ -28635,13 +28635,13 @@ index 42f3de31a63c..d70a4b9153bc 100644
  #include "dxgkrnl.h"
  #include "dxgvmbus.h"
 -- 
-2.56.0
+2.56.1
 
 
-From ad4758db8d523efbbf5a6ec6d78fd859279887b5 Mon Sep 17 00:00:00 2001
+From 82907dfd1bace8da6eb7f5ce0cac1c84af026e97 Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Wed, 7 Jan 2026 15:59:08 -0800
-Subject: [PATCH 58/66] drivers: hv: dxgkrnl: Update dma_fence_ops
+Subject: [PATCH 58/68] drivers: hv: dxgkrnl: Update dma_fence_ops
 
 See 2ce07fea3cc8 ("dma-buf/dma-fence: remove unnecessary callbacks")
 
@@ -28683,13 +28683,13 @@ index f3b3e8dd4568..d4aef69095be 100644
 -	.timeline_value_str = dxgdmafence_timeline_value_str,
  };
 -- 
-2.56.0
+2.56.1
 
 
-From a3d2a858d0c2ebec142440e34816deb633a03b0b Mon Sep 17 00:00:00 2001
+From c235f7faaa4fdb04e1cb0a5a5b88bf68fbe366a7 Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Wed, 7 Jan 2026 16:12:45 -0800
-Subject: [PATCH 59/66] drivers: hv: dxgkrnl: Remove usage of `__get_task_comm`
+Subject: [PATCH 59/68] drivers: hv: dxgkrnl: Remove usage of `__get_task_comm`
 
 See 4cc0473d7754 ("get rid of __get_task_comm()")
 
@@ -28712,13 +28712,13 @@ index 59149b2969a4..59a0cfe1abd8 100644
  		command->process_name[i] = s[i];
  		if (s[i] == 0)
 -- 
-2.56.0
+2.56.1
 
 
-From 378cae7d7dd04fc37a81614d4828243d13f708a3 Mon Sep 17 00:00:00 2001
+From c00fb8a4e07285ebf4008b6db271a13cf061bf7d Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Wed, 7 Jan 2026 16:13:19 -0800
-Subject: [PATCH 60/66] drivers: hv: dxgkrnl: Add body to macro to silence
+Subject: [PATCH 60/68] drivers: hv: dxgkrnl: Add body to macro to silence
  warnings
 
 If `DXG_TRACE` is configured to be empty and is used from a conditional
@@ -28750,13 +28750,13 @@ index d816a875d5ab..615fcfed1a34 100644
  	dev_err(DXGDEV, "%s: " fmt, __func__, ##__VA_ARGS__);	\
  } while (0)
 -- 
-2.56.0
+2.56.1
 
 
-From 2f45f10b49e67216e6ae95b7e4dd174e571940ce Mon Sep 17 00:00:00 2001
+From a3e6db7ca7483068c066528eb6bfb4c8d2f542aa Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Thu, 5 Mar 2026 13:23:23 -0800
-Subject: [PATCH 61/66] drivers: hv: dxgkrnl: Hold proper lock
+Subject: [PATCH 61/68] drivers: hv: dxgkrnl: Hold proper lock
 
 `io_remap_pfn_range` changes flags, and so hold the `write` lock when
 it's called rather than the `read` lock.
@@ -28789,13 +28789,13 @@ index 59a0cfe1abd8..21e782e79ef3 100644
  	if (ret) {
  		dxg_unmap_iospace((void *)va, size);
 -- 
-2.56.0
+2.56.1
 
 
-From 72f3087d8873fc69c32c67f361cbbb912fc78dbe Mon Sep 17 00:00:00 2001
+From 441a1743168e4ecf5b964f10ecd26ed7788ef7e0 Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Thu, 16 Apr 2026 12:44:29 -0700
-Subject: [PATCH 62/66] hv: dxgkrnl: Port to new dma_fence API
+Subject: [PATCH 62/68] hv: dxgkrnl: Port to new dma_fence API
 
 Signed-off-by: Mitchell Levy <levymitchell0@gmail.com>
 ---
@@ -28818,13 +28818,13 @@ index d4aef69095be..d65cb8586fda 100644
  
  static bool dxgdmafence_enable_signaling(struct dma_fence *fence)
 -- 
-2.56.0
+2.56.1
 
 
-From c51a64971713a5c15ab01898b3475655387ae79c Mon Sep 17 00:00:00 2001
+From dbaaf000b4ed09d282f37d80ce205dbdb46d8c53 Mon Sep 17 00:00:00 2001
 From: Hideyuki Nagase <hideyukn@microsoft.com>
 Date: Wed, 27 May 2026 21:24:59 +0000
-Subject: [PATCH 63/66] Fix accessing syncobj after freed
+Subject: [PATCH 63/68] Fix accessing syncobj after freed
 
 ---
  drivers/hv/dxgkrnl/dxgsyncfile.c | 4 +---
@@ -28847,13 +28847,13 @@ index d65cb8586fda..4cd6ee47f782 100644
  	if (adapter)
  		dxgadapter_release_lock_shared(adapter);
 -- 
-2.56.0
+2.56.1
 
 
-From d166a5be79f9096638159b2aeafb1849642b4750 Mon Sep 17 00:00:00 2001
+From b92bcaf5b4b0ee365892ed5317707ac909b0a83f Mon Sep 17 00:00:00 2001
 From: Mitchell Levy <levymitchell0@gmail.com>
 Date: Fri, 19 Jun 2026 18:31:07 -0700
-Subject: [PATCH 64/66] dxgkrnl: Use a VLA rather than 1-length array
+Subject: [PATCH 64/68] dxgkrnl: Use a VLA rather than 1-length array
 
 The dxgkvmb_command_waitforsyncobjectfromgpu struct's last member
 fence_values is treated as being a VLA, though it is declared with size
@@ -28894,13 +28894,13 @@ index a7e625b2f896..d914efdbeb54 100644
  };
  
 -- 
-2.56.0
+2.56.1
 
 
-From acbc75fc026dd824ca1e320af9a740fe0ea64720 Mon Sep 17 00:00:00 2001
+From 1e77c0a4c892d39462857d503bde984988ea431d Mon Sep 17 00:00:00 2001
 From: Hideyuki Nagase <hideyukn@microsoft.com>
 Date: Thu, 11 Jun 2026 16:02:20 +0000
-Subject: [PATCH 65/66] Fix leaking syncobj
+Subject: [PATCH 65/68] Fix leaking syncobj
 
 ---
  drivers/hv/dxgkrnl/dxgsyncfile.c | 9 +++++++--
@@ -28928,13 +28928,13 @@ index 4cd6ee47f782..587be6fbee8a 100644
  	if (adapter)
  		dxgadapter_release_lock_shared(adapter);
 -- 
-2.56.0
+2.56.1
 
 
-From e554af1268938875e42c1db7e9a0fcabe6af2966 Mon Sep 17 00:00:00 2001
+From 3be25751df8a4ffa82ec85de7299718df7a3feb7 Mon Sep 17 00:00:00 2001
 From: Karthikeyan Singaram <kasingaram@microsoft.com>
 Date: Sun, 13 Sep 2026 23:37:29 -0700
-Subject: [PATCH 66/66] dxgkrnl: native fence sharing support
+Subject: [PATCH 66/68] dxgkrnl: native fence sharing support
 
 Native fence create/open now use the global vmbus channel with the
 channel lock held, and return the host global sync object via an
@@ -30382,5 +30382,138 @@ index db40e8ff40b0..16e51d07fd6a 100644
  
  #endif /* _D3DKMTHK_H */
 -- 
-2.56.0
+2.56.1
+
+
+From 5d18f4c0465765f91e08410fe12daee41a644894 Mon Sep 17 00:00:00 2001
+From: Karthikeyan Singaram <kasingaram@microsoft.com>
+Date: Wed, 18 Nov 2026 16:38:05 -0800
+Subject: [PATCH 67/68] dxgkrnl: fix use-after-free race in VMBus packet
+ completion
+
+A SIGKILL to a process waiting on a VMBus reply can cause the sender
+to free the packet while the IRQ completion callback is still writing
+the host response into it and signaling the waiter.
+
+Hold packet_list_mutex through memcpy() and complete() in
+process_completion_packet() so the packet cannot be freed mid-callback.
+In the sender's SIGKILL path, wait for the callback to finish if it
+has already claimed the packet.
+---
+ drivers/hv/dxgkrnl/dxgvmbus.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/hv/dxgkrnl/dxgvmbus.c b/drivers/hv/dxgkrnl/dxgvmbus.c
+index 5a699a61d8f1..7370c7213900 100644
+--- a/drivers/hv/dxgkrnl/dxgvmbus.c
++++ b/drivers/hv/dxgkrnl/dxgvmbus.c
+@@ -382,7 +382,6 @@ static void process_completion_packet(struct dxgvmbuschannel *channel,
+ 			break;
+ 		}
+ 	}
+-	spin_unlock_irqrestore(&channel->packet_list_mutex, flags);
+ 	if (packet) {
+ 		if (packet->buffer_length) {
+ 			if (packet_length < packet->buffer_length) {
+@@ -396,9 +395,10 @@ static void process_completion_packet(struct dxgvmbuschannel *channel,
+ 			}
+ 		}
+ 		complete(&packet->wait);
+-	} else {
+-		DXG_ERR("did not find packet to complete");
+ 	}
++	spin_unlock_irqrestore(&channel->packet_list_mutex, flags);
++	if (!packet)
++		DXG_ERR("did not find packet to complete");
+ }
+ 
+ /* Receive callback for messages from the host */
+@@ -494,9 +494,18 @@ int dxgvmb_send_sync_msg(struct dxgvmbuschannel *channel,
+ 	if (ret) {
+ 		DXG_ERR("wait_for_completion failed: %x", ret);
+ 		spin_lock_irq(&channel->packet_list_mutex);
+-		if (!packet->completed)
++		if (!packet->completed) {
+ 			list_del(&packet->packet_list_entry);
++			spin_unlock_irq(&channel->packet_list_mutex);
++			goto cleanup;
++		}
+ 		spin_unlock_irq(&channel->packet_list_mutex);
++		/*
++		 * The completion callback already claimed this packet.
++		 * Wait for it to finish before freeing the packet.
++		 */
++		wait_for_completion(&packet->wait);
++		ret = packet->status;
+ 		goto cleanup;
+ 	}
+ 	DXG_TRACE("completion done: %llu %x",
+-- 
+2.56.1
+
+
+From 493a9af458142cd285b5fc81f70232ef3e7da2cc Mon Sep 17 00:00:00 2001
+From: Karthikeyan Singaram <kasingaram@microsoft.com>
+Date: Thu, 22 Oct 2026 00:40:19 -0700
+Subject: [PATCH 68/68] dxgkrnl: Fix out-of-bounds writes in EnumAdapters3
+
+Check caller-provided capacity before indexing the adapter enumeration
+buffers. Preserve the buffer-too-small error when reporting the required
+adapter count, and propagate adapter-open failures so cleanup closes
+previously opened handles.
+
+Tracking: MSRC 140642 / IcM 31000000703233
+Signed-off-by: Karthikeyan Singaram <kasingaram@microsoft.com>
+---
+ drivers/hv/dxgkrnl/ioctl.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/hv/dxgkrnl/ioctl.c b/drivers/hv/dxgkrnl/ioctl.c
+index 31bfdcd40c5d..3507545b065d 100644
+--- a/drivers/hv/dxgkrnl/ioctl.c
++++ b/drivers/hv/dxgkrnl/ioctl.c
+@@ -291,7 +291,14 @@ dxgkp_enum_adapters(struct dxgprocess *process,
+ 		if (entry->compute_only && !filter.include_compute_only)
+ 			continue;
+ 		if (dxgadapter_acquire_lock_shared(entry) == 0) {
+-			struct d3dkmt_adapterinfo *inf = &info[adapter_count];
++			struct d3dkmt_adapterinfo *inf;
++
++			if (adapter_count >= adapter_count_max) {
++				dxgadapter_release_lock_shared(entry);
++				ret = -EOVERFLOW;
++				break;
++			}
++			inf = &info[adapter_count];
+ 
+ 			ret = dxgprocess_open_adapter(process, entry,
+ 						      &inf->adapter_handle);
+@@ -313,20 +320,17 @@ dxgkp_enum_adapters(struct dxgprocess *process,
+ 	dxgglobal_release_process_adapter_lock();
+ 	dxgglobal_release_adapter_list_lock(DXGLOCK_SHARED);
+ 
+-	if (adapter_count > adapter_count_max) {
+-		struct ntstatus status;
+-
+-		status.v = STATUS_BUFFER_TOO_SMALL;
+-		ret = ntstatus2int(status);
++	if (ret == -EOVERFLOW) {
+ 		DXG_TRACE("Too many adapters");
+-		ret = copy_to_user(adapter_count_out,
+-				   &dxgglobal->num_adapters, sizeof(u32));
+-		if (ret) {
++		if (copy_to_user(adapter_count_out,
++				 &dxgglobal->num_adapters, sizeof(u32))) {
+ 			DXG_ERR("copy_to_user failed");
+ 			ret = -EFAULT;
+ 		}
+ 		goto cleanup;
+ 	}
++	if (ret < 0)
++		goto cleanup;
+ 
+ 	ret = copy_to_user(adapter_count_out, &adapter_count,
+ 			   sizeof(adapter_count));
+-- 
+2.56.1
 
